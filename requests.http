@@ -1,0 +1,71 @@
+### Get all customers
+GET http://localhost:8080/api/customers
+
+### Get customers filtered by name
+GET http://localhost:8080/api/customers?name=Bauer
+
+### Get one customer
+GET http://localhost:8080/api/customers/1
+
+### Get a customer that does not exist (404)
+GET http://localhost:8080/api/customers/99
+
+### Create a customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "lastName": "Smith",
+  "email": "anna.smith@example.com"
+}
+
+### Create a customer without a last name (400)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "email": "anna.smith@example.com"
+}
+
+### Update a customer
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.new@example.com"
+}
+
+### Update a customer that does not exist (404)
+PUT http://localhost:8080/api/customers/99
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.new@example.com"
+}
+
+### Update a customer without a first name (400)
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "lastName": "Bauer",
+  "email": "jack.new@example.com"
+}
+
+### Delete a customer
+DELETE http://localhost:8080/api/customers/1
+
+### Delete a customer that does not exist (404)
+DELETE http://localhost:8080/api/customers/99
+
+### Application info
+GET http://localhost:8080/api/info
+
+### Customer statistics
+GET http://localhost:8080/api/customers/statistics
